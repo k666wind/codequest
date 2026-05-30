@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="CodeQuest">
+  <title>CodeQuest — 學 Coding 小冒險</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- SPLASH SCREEN -->
+  <div id="splash" class="screen active">
+    <div class="splash-content">
+      <div class="logo-turtle">🐢</div>
+      <h1>CodeQuest</h1>
+      <p class="tagline">同小龜一齊學 Coding！</p>
+      <button class="btn-primary" onclick="Game.showWorldMap()">開始冒險</button>
+      <div class="xp-display" id="splash-xp"></div>
+    </div>
+  </div>
+
+  <!-- WORLD MAP -->
+  <div id="worldmap" class="screen">
+    <div class="topbar">
+      <span class="logo-small">🐢 CodeQuest</span>
+      <div class="xp-badge" id="map-xp">⭐ 0 XP</div>
+    </div>
+    <h2 class="map-title">選擇關卡</h2>
+    <div class="level-grid" id="level-grid"></div>
+    <div class="streak-bar">
+      <span id="streak-text">今日連續：0 天 🔥</span>
+    </div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="gamescreen" class="screen">
+    <div class="topbar">
+      <button class="btn-back" onclick="Game.showWorldMap()">← 地圖</button>
+      <div class="progress-wrap">
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="q-counter" id="q-counter">1/5</span>
+      </div>
+      <div class="xp-badge" id="game-xp">⭐ 0 XP</div>
+    </div>
+
+    <div class="game-body">
+      <div class="turtle-zone" id="turtle-zone">
+        <div class="turtle-char" id="turtle-char">🐢</div>
+        <div class="speech-bubble" id="speech-bubble"></div>
+      </div>
+
+      <div class="question-card" id="question-card">
+        <div class="q-type-badge" id="q-type-badge"></div>
+        <div class="q-text" id="q-text"></div>
+        <div class="code-display" id="code-display"></div>
+        <div class="choices-grid" id="choices-grid"></div>
+        <div class="fill-input-zone" id="fill-input-zone" style="display:none">
+          <input type="text" id="fill-input" placeholder="輸入答案..." autocomplete="off" autocorrect="off" spellcheck="false">
+          <button class="btn-submit" onclick="Game.submitFill()">確認</button>
+        </div>
+      </div>
+
+      <div class="feedback-bar" id="feedback-bar" style="display:none">
+        <span id="feedback-icon"></span>
+        <span id="feedback-text"></span>
+        <button class="btn-next" id="btn-next" onclick="Game.nextQuestion()">下一題 →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEVEL COMPLETE -->
+  <div id="levelcomplete" class="screen">
+    <div class="complete-content">
+      <div class="complete-turtle">🐢</div>
+      <h2 id="complete-title">關卡完成！</h2>
+      <div class="stars-display" id="stars-display"></div>
+      <div class="xp-earned" id="xp-earned"></div>
+      <div class="concept-summary" id="concept-summary"></div>
+      <button class="btn-primary" onclick="Game.showWorldMap()">繼續冒險</button>
+    </div>
+  </div>
+
+  <script src="js/levels.js"></script>
+  <script src="js/game.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js');
+    }
+  </script>
+</body>
+</html>
